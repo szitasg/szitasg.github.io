@@ -4,18 +4,21 @@ services:
     entrypoint: ["/bin/sh", "-c"]
     command:
       - |
-        pip install --upgrade --root-user-action=ignore pip
-        pip install --no-cache-dir -r /src/tests/requirements.txt
-        pip freeze > /src/tests/requirements.lock
-        python /src/tests/tag_generator.py
+        pip install --upgrade pip
+        pip install --no-cache-dir -r /src/tests/tools/requirements.txt
+        pip freeze > /src/tests/tools/requirements.lock
+        python /src/tests/tools/css_minifier.py
+        python /src/tests/tools/tag_generator.py
         exit 0
     volumes:
       - ..:/src
+    environment:
+      - PIP_ROOT_USER_ACTION=ignore
   jekyll-test:
     image: jekyll/jekyll:4.4.1
     command: |-
       jekyll serve \
-        --host 0.0.0.0 \
+        --config _config.yml,tests/_config.yml \
         --livereload \
         --force_polling \
         --watch \
@@ -24,5 +27,7 @@ services:
       - 4000:4000
     volumes:
       - ..:/srv/jekyll
+    environment:
+      - JEKYLL_ENV=production
     depends_on:
       - jekyll-test-init
