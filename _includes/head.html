@@ -1,6 +1,6 @@
 
 <head>
-  {%- if page.title %}
+  {% if page.title %}
     {% assign header = page %}
     {% assign header_title = page.title | append: ' - ' | append: site.title %}
     {% assign header_og_type = 'article' %}
@@ -9,7 +9,6 @@
     {% assign header_title = site.title %}
     {% assign header_og_type = 'website' %}
   {% endif -%}
-
   <meta charset="utf-8" />
   <title>{{ header_title | strip_html }}</title>
   <meta content="{{ header.title | strip_html }}" property="og:site_name" />
@@ -17,31 +16,26 @@
   <meta content="{{ header_og_type }}" property="og:type" />
   <meta content="{{ header.description | escape }}" property="og:description" />
   <meta content="{{ site.url }}{{ site.baseurl }}{{ page.url }}" property="og:url" />
-
-  {% if page.date %}
-    <meta content="{{ page.date | date_to_xmlschema }}" property="article:published_time" />
-    <meta content="{{ site.url }}{{ site.baseurl }}/about/" property="article:author" />
-  {% endif %}
-
-  {% if page.img %}
-    <meta content="{{ site.url }}{{ site.baseurl }}/public/{{ page.img }}" property="og:image" />
-  {% else %}
-    <meta content="{{ site.url }}{{ site.baseurl }}/assets/img/{{ site.img }}" property="og:image" />
-  {% endif %}
-
-  {% if page.tags %}
-    <meta content="{{ page.tags[0].name }}" property="article:section" />
-    {% for tag in page.tags %}
-      <meta content="{{ tag.name }}" property="article:tag" />
-    {% endfor %}
-  {% endif %}
-
-  {% if site.site-twitter or site.social-twitter %}
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:site" content="@{{ site.site-twitter }}" />
-    <meta name="twitter:creator" content="@{{ site.social-twitter }}" />
-  {% endif %}
-
+{%- if page.date %}
+  <meta content="{{ page.date | date_to_xmlschema }}" property="article:published_time" />
+  <meta content="{{ site.url }}{{ site.baseurl }}/about/" property="article:author" />
+{%- endif %}
+{%- if page.img %}
+  <meta content="{{ site.url }}{{ site.baseurl }}/public/{{ page.img }}" property="og:image" />
+{%- else %}
+  <meta content="{{ site.url }}{{ site.baseurl }}/assets/img/{{ site.img }}" property="og:image" />
+{%- endif %}
+{%- if page.tags %}
+  <meta content="{{ page.tags[0].name }}" property="article:section" />
+{%- for tag in page.tags %}
+  <meta content="{{ tag.name }}" property="article:tag" />
+{%- endfor %}
+{%- endif %}
+{%- if site.site-twitter or site.social-twitter %}
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="@{{ site.site-twitter }}" />
+  <meta name="twitter:creator" content="@{{ site.social-twitter }}" />
+{% endif %}
   <meta name="twitter:title" content="{{ header_title | strip_html }}" />
   <meta name="twitter:url" content="{{ site.url }}{{ site.baseurl }}{{ page.url }}" />
   <meta name="twitter:description" content="{{ header.description | escape }}" />
