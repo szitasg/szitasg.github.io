@@ -7,8 +7,8 @@ import yaml
 
 class TagGenerator(object):
 
-    POST_DIR = '_posts/'
-    TAG_DIR = 'tag/'
+    POST_DIR = '/src/_posts/'
+    TAG_DIR = '/src/tag/'
     TAG_TEMPLATE = \
         '---\n' \
         'layout: tag\n' \

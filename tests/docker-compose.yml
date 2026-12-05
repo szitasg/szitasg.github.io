@@ -1,0 +1,28 @@
+services:
+  jekyll-test-init:
+    image: python:3.15.2-trixie
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        pip install --upgrade --root-user-action=ignore pip
+        pip install --no-cache-dir -r /src/tests/requirements.txt
+        pip freeze > /src/tests/requirements.lock
+        python /src/tests/tag_generator.py
+        exit 0
+    volumes:
+      - ..:/src
+  jekyll-test:
+    image: jekyll/jekyll:4.4.1
+    command: |-
+      jekyll serve \
+        --host 0.0.0.0 \
+        --livereload \
+        --force_polling \
+        --watch \
+        --verbose
+    ports:
+      - 4000:4000
+    volumes:
+      - ..:/srv/jekyll
+    depends_on:
+      - jekyll-test-init
