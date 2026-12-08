@@ -1385,6 +1385,28 @@ a.newer-posts:hover {
   opacity: .8;
 }
 
+/* - - - - - - - - - - Flag Styles - - - - - - - - - - */
+.language, .language:hover {
+  text-decoration: none !important;
+  background-size: auto;
+  background-position: center;
+  padding: 5px 8px !important;
+  width: 40px;
+  text-align: center;
+}
+
+.language-hu {
+  background-image: linear-gradient(rgba(255,255,255,.7), rgba(255,255,255,.5)), url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAaUlEQVR4nO3PwQnAQAwDQZWVj/txV27wwKQC5XsdGIdd0F8jERER/SGHvGkCEAAM4G76kAHE/CkDiMWA0683TQAagAHcTR86AHr+1AHQiwFZjzdNAAqAAdxNH0oANX8qAdRiABERkRb2AdzNNbMg768CAAAAAElFTkSuQmCC");
+}
+
+.language-en {
+  background-image: linear-gradient(rgba(255,255,255,.7), rgba(255,255,255,.5)), url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsTAAALEwEAmpwYAAAEYElEQVR4nO2Yj09TVxTH+0/NCTKKOCUoKBSZUn6IMiYBNpS4ZbgYolkIicRsI8vi5rZs7mfCzH6VgdMMgRUi40dFdAoKY5a2r6V9LW1p32vfd7n39RVeH68tUp0x75vcNE16z7mfe+4995zqdJo0adKkSZOmZ0BRlsV6rYYi+Py7+3i5/DfoS01pD0nWrBdkQ9JmbOlLTcg/2IvuT2fgZwPwfXIRS7k7qD0FgK1wNwK//AQIggxk0erHyfbR/wWg+bQZDxZ8CI2Y4ThYKtrK3gbPu+eUAJIj5mgNuLt3ZBCEqX/gEUpqf38qAMXVV9Hz6zw4xgH32fa4Daa6AmHLFLWjAAhe7YO9qFD8cc52eD94D0IwIANZ8XM0nDvLep8IQJ7BhI73p8C6g1j55iss5evpXPJJviMSidtRAFzumUPY54f3w25Yd7xIJxKgQO/aoiTN3POgrnUoowCvtg5Ru+GpSTBVFfF5y6dOImK3yfxzfFQJQIwYG//AzUkG3Ox9OOuPxY24mhrAL8zLjEQFAT/3/4O9lf1bAiio6MPXV+bAebxgL3StbV5ZCVbNw4rNm7q9jCNv3NgYQBptHWNgnEG6++Ry0zDmZtPoCOGwzKDLHaJhfxyAto4xOBjJzx7Rz0tZG/pZ9oh+yDEjc5MCkEF2llwk3sPKdoZkA5IVEjU57ULN6zfSApBF+rU6eaTnlZEmCaS4Rp5AUgJIo27d2XRUHk56NvmIkBKAvC0hb+yu5WxPetfuPWDR8NafG64rbYDE7OD//lss7ZKyQy58lz6GwHEK52oAq0ODsJcUxbMde6ELgt+/6WynAECGpQaQKemeOwBrgsNnfeg0gCwNABkFyPQlS3SYaemeOwC9yoOxr0qszaNReaPDLy7C1dIcX6CzoR7c3GxKgJFxRrGY8OQEHMZDsleetztoCbH/yMY9SFoA7ecn4GblRZUQCtHXV2rtbAW76OvsdAboa50KQCri7ExQbpfnxVc+1gPYdu+k373ekPgqG3rTB6hqGsBfFqdip1aHh2AvOyAuKnsb7ZY4l5tGqNAoltXpANAy+nAfrYtIbb9eEYaB+/Tb8XlMTSXCt6dhmVlGbctgcoCkRmWtnRHh6Vu4dceNoycGt9QPVDUPYNziUm4WqZkM+1U3SwFAwmpzqIR1XfG2cvkL1bA+bkeWZzChs9sC1pv6uAZ+vAI7E0idhcIT43AYX4kvwH3mHfAMQy/WAZWLtdWeuKhaJWE8fAhn4/G1hNF4XB0g6vXC09lBw0Z+7Cg3IDQ6grl5L5razEkXsFUAfWzUnxrG3Vn5/1REwevXYNtXoPKQRaPw/9AD25588bjk5cD32SUEfUFc/PJv+gdTOs4zAaAvNdHj2fXRNPwBXgYR9fnAnu9UAjjratfycOsJRKyPYB5zoLz+etpOMwmgjw3DsWv02CZKAUCc2Iv30tbOagvgzXM3N+3sSQDoY6PlzCgW/l1RB9CkSZMmTZo06Z6+/gNh4D9R5XWQNgAAAABJRU5ErkJggg==");
+}
+
+.language-de {
+  background-image: linear-gradient(rgba(255,255,255,.7), rgba(255,255,255,.5)), url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAZklEQVR4nO3PsQ3AMAwDQXaZSqWXUJ1FNRnTegOBwT/AnicRERH9odOvkyYADcAA7rYPHQC9f+oA6GCAS06aABQAA7jbPmQAtX/KACoZMI+TJgADwADutg8ZwOyfMoAJBhARESmwD5X3Dd2tbs6rAAAAAElFTkSuQmCC");
+}
+
 /* - - - - - - - - - - Media Styles - - - - - - - - - - */
 /* Medium Devices, Desktops */
 @media only screen and (max-width: 992px) {

@@ -1,15 +1,22 @@
 services:
   jekyll-test-init:
     image: python:3.15.2-trixie
-    entrypoint: ["/bin/sh", "-c"]
+    entrypoint: ["/bin/bash", "-c"]
     command:
       - |
         pip install --upgrade pip
         pip install --no-cache-dir -r /src/tests/tools/requirements.txt
         pip freeze > /src/tests/tools/requirements.lock
-        python /src/tests/tools/css_minifier.py
-        python /src/tests/tools/tag_generator.py
-        exit 0
+        source /src/tests/tools/file_watcher.sh
+        file_watcher \
+          "/src/assets/css/main.css" \
+          "python /src/tests/tools/css_minifier.py" \
+          30 &
+        file_watcher \
+          "/src/_posts/*" \
+          "python /src/tests/tools/tag_generator.py" \
+          60 &
+        while true; do sleep 60; done
     volumes:
       - ..:/src
     environment:

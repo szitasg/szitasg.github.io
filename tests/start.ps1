@@ -3,10 +3,7 @@ docker-compose down -v
 Remove-Item -Recurse -Force ../.jekyll-cache
 
 docker-compose up -d
+docker-compose ps
 
-for ($i = 1; $i -le 3; $i++) {
-    Start-Sleep -Seconds 4
-    docker-compose ps
-}
-
-docker-compose logs -f
+Start-Sleep -Seconds 5
+docker-compose logs -f tests-jekyll-test-init-1

@@ -13,6 +13,9 @@ permalink: /tag/
 {% for tags in site.tags %}
   {% if tags[0] == page.tag %}
     {% for post in tags[1] %}
+    {% if post.visibility == "private" %}
+      {% continue %}
+    {% endif %}
       <article class="post">
         {% if post.img %}
           {%- assign image = '/public/' | prepend: site.baseurl | append: post.img -%}
@@ -38,9 +41,16 @@ permalink: /tag/
           </div>
           <div class="page-tag">
             {% for tag in post.tags %}
-              <a href="{{ site.baseurl }}/tag/{{ tag.url }}" class="tag">
-                <i class="fa fa-tag" aria-hidden="true"></i>&nbsp;
-                {{ tag.name }}
+              {% if tag.name && tag.url %}
+                <a href="{{ site.baseurl }}/tag/{{ tag.url }}" class="tag">
+                  <i class="fa fa-tag" aria-hidden="true"></i>&nbsp;
+                  {{ tag.name }}
+                </a>
+              {% endif %}
+            {% endfor %}
+            {% for language in post.languages %}
+              <a class="language language-{{ language }}">
+                {{ language }}
               </a>
             {% endfor %}
           </div>
