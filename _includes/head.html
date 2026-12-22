@@ -53,4 +53,7 @@
   <link href="https://fonts.googleapis.com/css?family=PT+Serif:400,700|Lato:300,400,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{{ '/assets/fonts/font-awesome/css/font-awesome.min.css' | prepend: site.baseurl }}" />
   <link rel="stylesheet" href="{{ '/assets/css/main.min.css' | prepend: site.baseurl }}" />
+  {% if page.photo_gallery %}
+  <link rel="stylesheet" href="{{ '/assets/css/photo-viewer.css' | prepend: site.baseurl }}" />
+  {% endif %}
 </head>

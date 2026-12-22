@@ -23,12 +23,13 @@ layout: main
         </div>
       </header>
       {{ content | markdownify }}
+      {% include photo-gallery.html items=page.photo_gallery_items %}
       <div class="page-footer">
       {% if page.visibility == "public" %}
         <div class="page-share">
           {%- if page.source -%}
             {%- assign source_type = page.source | slice: 0, 4 -%}
-            {%- if source_type == 'http') -%}
+            {%- if source_type == 'http' -%}
               <a href="{{ page.source }}" title="Original post" rel="nofollow" target="_blank">
                 <i class="fa fa-link" aria-hidden="true"></i>&nbsp;
                 {{ page.source }}
@@ -46,16 +47,52 @@ layout: main
         {% endif %}
         <div class="page-tag">
           {% for tag in page.tags %}
-            {% if tag.name && tag.url %}
+            {% if tag.name and tag.url %}
               <a href="{{ site.baseurl }}/tag/{{ tag.url }}" class="tag">
                 <i class="fa fa-tag" aria-hidden="true"></i>&nbsp;
                 {{ tag.name }}
               </a>
             {% endif %}
           {% endfor %}
+          {% assign language_count = page.languages | size %}
+          {% if language_count > 1 %}
+            {% assign default_language = page.languages[0] %}
+            {% assign current_language = page.url | replace: '.html', '' | split: '-' | last %}
+            {% assign current_language_pattern = '-' | append: current_language | append: '.html' %}
+            {% unless page.languages contains current_language %}
+              {% assign current_language = default_language %}
+            {% endunless %}
+            {% if current_language == default_language %}
+              {% assign current_language_pattern = '.html' %}
+            {% endif %}
+            {% for language in page.languages %}
+              {% if language == default_language %}
+                {% assign language_pattern = '.html' %}
+              {% else %}
+                {% assign language_pattern = '-' | append: language | append: '.html' %}
+              {% endif %}
+              <a class="language language-{{ language }}" href="{{ site.baseurl }}{{ page.url | replace: current_language_pattern, language_pattern }}">
+                {{ language }}
+              </a>
+            {% endfor %}
+          {% endif %}
         </div>
       </div>
       {% include disqus.html %}
     </div>
   </div>
 </article>
+{% if page.photo_gallery %}
+<dialog class="photo-viewer" data-photo-viewer aria-label="Photo viewer">
+  <button class="photo-viewer__close" type="button" data-viewer-close aria-label="Close photo viewer">&times;</button>
+  <div class="photo-viewer__content">
+    <button class="photo-viewer__navigation" type="button" data-viewer-previous aria-label="Previous photo">&larr;</button>
+    <figure>
+      <img data-viewer-image alt="">
+      <figcaption data-viewer-caption aria-live="polite"></figcaption>
+    </figure>
+    <button class="photo-viewer__navigation" type="button" data-viewer-next aria-label="Next photo">&rarr;</button>
+  </div>
+</dialog>
+<script defer src="{{ '/assets/js/photo-viewer.js' | prepend: site.baseurl }}"></script>
+{% endif %}

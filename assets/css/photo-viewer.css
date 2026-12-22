@@ -1,0 +1,141 @@
+.photo-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.photo-gallery figure {
+  margin: 0;
+}
+
+.photo-gallery a {
+  display: block;
+  height: 190px;
+  overflow: hidden;
+  background: #f0f0f0;
+}
+
+.photo-gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 180ms ease;
+}
+
+.photo-gallery a:hover img,
+.photo-gallery a:focus-visible img {
+  transform: scale(1.04);
+}
+
+.photo-gallery figcaption {
+  padding-top: 4px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.photo-viewer {
+  position: fixed;
+  width: min(96vw, 1100px);
+  height: min(94vh, 850px);
+  max-width: none;
+  max-height: none;
+  padding: 48px 20px 20px;
+  border: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: #171717;
+  color: #fff;
+}
+
+.photo-viewer::backdrop {
+  background: rgba(0, 0, 0, 0.88);
+}
+
+.photo-viewer__close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 32px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.photo-viewer__content {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  min-height: 0;
+}
+
+.photo-viewer__content figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+}
+
+.photo-viewer__content img {
+  flex: 1 1 auto;
+  width: auto;
+  max-width: 100%;
+  min-height: 0;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.photo-viewer__content figcaption {
+  flex: 0 0 auto;
+  max-width: 100%;
+  padding-top: 8px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.photo-viewer__navigation {
+  border: 0;
+  padding: 8px;
+  background: transparent;
+  color: #fff;
+  font-size: 36px;
+  cursor: pointer;
+}
+
+.photo-viewer button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .photo-gallery {
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  }
+
+  .photo-gallery a {
+    height: 150px;
+  }
+
+  .photo-viewer {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    padding: 48px 8px 12px;
+  }
+
+  .photo-viewer__content {
+    gap: 4px;
+  }
+
+  .photo-viewer__navigation {
+    padding: 4px;
+    font-size: 28px;
+  }
+}

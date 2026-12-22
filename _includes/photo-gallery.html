@@ -1,0 +1,10 @@
+<div class="photo-gallery" data-photo-gallery>
+  {% for item in include.items %}
+    <figure>
+      <a href="{{ item.image | prepend: '/public/' | relative_url }}">
+        <img src="{{ item.image | prepend: '/public/' | relative_url }}" alt="{{ item.description }}" loading="lazy">
+      </a>
+      <figcaption>{{ item.caption }}</figcaption>
+    </figure>
+  {% endfor %}
+</div>
