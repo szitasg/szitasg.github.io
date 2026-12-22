@@ -1,9 +1,9 @@
-docker-compose down -v
+wslc-compose down -v
 
-Remove-Item -Recurse -Force ../.jekyll-cache
+# Remove-Item -Recurse -Force ../.jekyll-cache
 
-docker-compose up -d
-docker-compose ps
+wslc-compose up -d
+wslc-compose ps
 
 Start-Sleep -Seconds 5
-docker-compose logs -f tests-jekyll-test-init-1
+wslc-compose logs -f tests-jekyll-test-init-1

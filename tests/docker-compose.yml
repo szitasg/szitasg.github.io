@@ -13,6 +13,10 @@ services:
           "python /src/tests/tools/css_minifier.py" \
           30 &
         file_watcher \
+          "/src/assets/css/photo-viewer.css" \
+          "python /src/tests/tools/css_minifier.py" \
+          30 &
+        file_watcher \
           "/src/_posts/*" \
           "python /src/tests/tools/tag_generator.py" \
           60 &

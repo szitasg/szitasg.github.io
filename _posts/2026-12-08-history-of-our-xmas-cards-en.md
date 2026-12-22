@@ -77,11 +77,11 @@ We try to share this feeling with relatives, friends, and colleagues near and fa
 
 For us, this tradition has become an inseparable part of our Christmas preparations... for a long - long time... So back in
 
-### 2007-2008 Egyetemi évek
+### 2007-2008 University Years
 
 Gábor’s first Christmas cards, in a small batch (~5).
 
-### 2020- Csináljuk nagyban
+### 2020- Going Big
 
 We scaled up, and the workflow what we still use today was born:
  - 30+ recipients
